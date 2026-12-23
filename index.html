@@ -764,6 +764,13 @@ document.addEventListener("keydown", (e) => {
   const ans = curAns();
   const answered = curQ && ans[curQ.id] !== undefined;
 
+  if (e.key >= "1" && e.key <= "6") {
+    e.preventDefault();
+    if (!curQ || answered) return;
+    answerCurrent(Number(e.key) - 1);
+    return;
+  }
+
   if (e.key === "ArrowDown") {
     e.preventDefault();
     if (!curQ || answered) return;
